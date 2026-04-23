@@ -55,18 +55,12 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
 ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.7); }
 
 /* Input styles */
-.input-dark {
-  background: rgba(15, 10, 46, 0.8); border: 1px solid rgba(99, 102, 241, 0.2);
-  color: #e2e8f0; transition: all 0.3s ease;
-}
+.input-dark { background: rgba(15, 10, 46, 0.8); border: 1px solid rgba(99, 102, 241, 0.2); color: #e2e8f0; transition: all 0.3s ease; }
 .input-dark:focus { border-color: #06f9d4; box-shadow: 0 0 0 3px rgba(6, 249, 212, 0.1); outline: none; }
 .input-dark::placeholder { color: rgba(148, 163, 184, 0.5); }
 
 /* Textarea */
-.textarea-code {
-  background: rgba(8, 5, 32, 0.9); color: #06f9d4; font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; line-height: 1.7; border: 1px solid rgba(99, 102, 241, 0.15);
-}
+.textarea-code { background: rgba(8, 5, 32, 0.9); color: #06f9d4; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; border: 1px solid rgba(99, 102, 241, 0.15); }
 .textarea-code:focus { border-color: rgba(6, 249, 212, 0.5); box-shadow: 0 0 0 3px rgba(6, 249, 212, 0.08); outline: none; }
 
 /* Drop zone */
@@ -116,7 +110,6 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
 <canvas id="particleCanvas"></canvas>
 
 <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6">
-  <!-- Header -->
   <header class="text-center mb-8 animate-in">
     <div class="flex items-center justify-center gap-3 mb-3">
       <div class="w-10 h-10 rounded-xl neon-btn flex items-center justify-center">
@@ -133,13 +126,10 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
     </div>
   </header>
 
-  <!-- Main Grid -->
   <div class="main-grid grid grid-cols-1 lg:grid-cols-3 gap-6" style="grid-template-columns: 2fr 1fr;">
 
-    <!-- Left Column: Input Area -->
     <div class="space-y-5">
 
-      <!-- Tabs: Manual / Subscription -->
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center gap-2 mb-4">
           <button class="tab-btn active" data-tab="manual" onclick="switchTab('manual')">
@@ -153,7 +143,6 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
           </button>
         </div>
 
-        <!-- Manual Tab -->
         <div id="tab-manual" class="tab-content">
           <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
             <i class="fas fa-link mr-1 text-cyan-400"></i> 原始节点链接
@@ -169,7 +158,6 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
           </div>
         </div>
 
-        <!-- Subscription Tab -->
         <div id="tab-subscription" class="tab-content hidden">
           <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
             <i class="fas fa-rss mr-1 text-purple-400"></i> 订阅链接
@@ -183,10 +171,8 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
           </div>
           <div id="subStatus" class="text-xs text-slate-500 mb-2"></div>
           <div id="subPreview" class="textarea-code w-full h-24 p-3 rounded-xl text-xs overflow-auto custom-scrollbar hidden"></div>
-          <p class="text-[10px] text-slate-600 mt-2"><i class="fas fa-info-circle mr-1"></i>订阅内容将通过 CORS 代理获取，如失败请手动复制订阅内容到手动输入框</p>
         </div>
 
-        <!-- File Tab -->
         <div id="tab-file" class="tab-content hidden">
           <div id="dropZone" class="drop-zone rounded-xl p-8 text-center cursor-pointer"
             onclick="document.getElementById('fileInput').click()"
@@ -194,7 +180,6 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
             <input type="file" id="fileInput" accept=".txt,.yaml,.yml,.json" class="hidden" onchange="handleFileSelect(event)">
             <div class="text-4xl mb-3 text-slate-500"><i class="fas fa-cloud-arrow-up"></i></div>
             <p class="text-sm text-slate-400 font-medium">拖拽文件到此处或点击选择</p>
-            <p class="text-xs text-slate-600 mt-1">支持 .txt / .yaml / .json 格式</p>
           </div>
           <div id="fileInfo" class="hidden mt-3 p-3 rounded-lg glass-light text-xs">
             <span id="fileName" class="text-cyan-400"></span>
@@ -203,12 +188,11 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
         </div>
       </div>
 
-      <!-- IP List -->
       <div class="glass rounded-2xl p-5">
         <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
           <i class="fas fa-map-marker-alt mr-1 text-emerald-400"></i> 优选 IP / 域名列表
         </label>
-        <textarea id="ipList" placeholder="每行一个优选IP或域名...&#10;104.16.0.1&#10;cdn.cloudflare.com&#10;icook.hk"
+        <textarea id="ipList" placeholder="每行一个优选IP或域名...&#10;104.16.0.1&#10;cdn.cloudflare.com"
           class="textarea-code w-full h-32 p-4 rounded-xl resize-none custom-scrollbar"></textarea>
         <div class="flex items-center justify-between mt-2">
           <span id="ipCount" class="text-xs text-slate-500">0 个优选地址</span>
@@ -223,84 +207,48 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
         </div>
       </div>
 
-      <!-- Node Preview Panel -->
       <div id="previewPanel" class="glass rounded-2xl p-5 hidden">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
             <i class="fas fa-eye text-cyan-400"></i> 节点预览
           </h3>
-          <button onclick="document.getElementById('previewPanel').classList.add('hidden')" class="text-slate-500 hover:text-slate-300">
-            <i class="fas fa-times"></i>
-          </button>
+          <button onclick="document.getElementById('previewPanel').classList.add('hidden')" class="text-slate-500 hover:text-slate-300"><i class="fas fa-times"></i></button>
         </div>
         <div id="previewContent" class="max-h-48 overflow-y-auto custom-scrollbar space-y-1 text-xs"></div>
       </div>
     </div>
 
-    <!-- Right Column: Settings & Actions -->
     <div class="space-y-5">
-
-      <!-- Conversion Config -->
       <div class="glass rounded-2xl p-5">
-        <h3 class="text-sm font-bold text-slate-300 mb-4 flex items-center gap-2">
-          <i class="fas fa-sliders text-indigo-400"></i> 转换配置
-        </h3>
-
+        <h3 class="text-sm font-bold text-slate-300 mb-4 flex items-center gap-2"><i class="fas fa-sliders text-indigo-400"></i> 转换配置</h3>
         <div class="space-y-4">
-          <!-- Name Template -->
           <div>
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">节点命名模版</label>
-            <input id="nameTemplate" type="text" value="{name} | {ip}"
-              class="input-dark w-full px-3 py-2.5 rounded-lg text-sm font-mono">
-            <p class="text-[10px] text-slate-600 mt-1">{name}原名 {ip}优选IP {index}序号 {port}端口 {protocol}协议</p>
+            <input id="nameTemplate" type="text" value="{name} | {ip}" class="input-dark w-full px-3 py-2.5 rounded-lg text-sm font-mono">
           </div>
-
-          <!-- Port Override -->
           <div>
             <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1.5">端口覆盖 <span class="text-slate-700">(留空保持原端口)</span></label>
-            <input id="portOverride" type="text" placeholder="如: 443"
-              class="input-dark w-full px-3 py-2.5 rounded-lg text-sm font-mono">
+            <input id="portOverride" type="text" placeholder="如: 443" class="input-dark w-full px-3 py-2.5 rounded-lg text-sm font-mono">
           </div>
-
-          <!-- SNI Mode -->
           <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-400">自动设置 SNI</span>
-              <p class="text-[10px] text-slate-600">将原域名设为 SNI</p>
-            </div>
+            <div><span class="text-xs font-semibold text-slate-400">自动设置 SNI</span></div>
             <div id="toggleSNI" class="toggle-switch active" onclick="toggleSwitch('toggleSNI')"></div>
           </div>
-
-          <!-- Host Mode -->
           <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-400">自动设置 Host</span>
-              <p class="text-[10px] text-slate-600">将原域名设为 Host</p>
-            </div>
+            <div><span class="text-xs font-semibold text-slate-400">自动设置 Host</span></div>
             <div id="toggleHost" class="toggle-switch active" onclick="toggleSwitch('toggleHost')"></div>
           </div>
-
-          <!-- Dedup -->
           <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-400">自动去重</span>
-              <p class="text-[10px] text-slate-600">移除重复节点</p>
-            </div>
+            <div><span class="text-xs font-semibold text-slate-400">自动去重</span></div>
             <div id="toggleDedup" class="toggle-switch active" onclick="toggleSwitch('toggleDedup')"></div>
           </div>
-
-          <!-- Sort -->
           <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-semibold text-slate-400">按IP分组排序</span>
-              <p class="text-[10px] text-slate-600">同一IP的节点相邻排列</p>
-            </div>
+            <div><span class="text-xs font-semibold text-slate-400">按IP分组排序</span></div>
             <div id="toggleSort" class="toggle-switch" onclick="toggleSwitch('toggleSort')"></div>
           </div>
         </div>
       </div>
 
-      <!-- Action Buttons -->
       <div class="space-y-3">
         <button onclick="convert()" class="neon-btn w-full text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all text-sm">
           <i class="fas fa-rocket"></i> 开始转换
@@ -313,7 +261,6 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
         </button>
       </div>
 
-      <!-- Stats Card -->
       <div class="glass rounded-2xl p-5 neon-border">
         <div class="flex justify-between items-center mb-3">
           <span class="text-xs text-cyan-400 font-bold uppercase tracking-widest">转换状态</span>
@@ -326,66 +273,61 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
         <div id="statsDetail" class="mt-3 space-y-1 text-xs text-slate-500"></div>
       </div>
 
-      <!-- History -->
       <div class="glass rounded-2xl p-5">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-            <i class="fas fa-clock-rotate-left text-pink-400"></i> 历史记录
-          </h3>
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2"><i class="fas fa-clock-rotate-left text-pink-400"></i> 历史记录</h3>
           <button onclick="clearHistory()" class="text-[10px] text-slate-600 hover:text-pink-400 transition-colors">清空</button>
         </div>
-        <div id="historyList" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar">
-          <p class="text-xs text-slate-600 text-center py-3">暂无历史记录</p>
-        </div>
+        <div id="historyList" class="space-y-2 max-h-40 overflow-y-auto custom-scrollbar"></div>
       </div>
     </div>
   </div>
 
-  <!-- Result Section -->
   <div id="resultArea" class="mt-6 hidden">
     <div class="glass rounded-2xl p-5 neon-border">
       <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
         <h3 class="font-bold text-slate-200 flex items-center gap-2 text-sm">
-          <i class="fas fa-check-circle text-emerald-400"></i> 转换结果
-          <span id="resultCount" class="text-xs text-slate-500 font-normal ml-2"></span>
+          <i class="fas fa-check-circle text-emerald-400"></i> 转换结果 <span id="resultCount" class="text-xs text-slate-500 font-normal ml-2"></span>
         </h3>
         <div class="flex gap-2 flex-wrap">
           <button onclick="copyResults()" class="tooltip-container px-3 py-2 glass glass-hover rounded-lg text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-all">
             <i class="fas fa-copy text-cyan-400"></i> 复制全部
-            <span class="tooltip-text">复制所有节点链接</span>
           </button>
           <button onclick="downloadResults('txt')" class="tooltip-container px-3 py-2 glass glass-hover rounded-lg text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-all">
             <i class="fas fa-file-lines text-emerald-400"></i> 下载 TXT
-            <span class="tooltip-text">导出为纯文本</span>
           </button>
           <button onclick="downloadResults('clash')" class="tooltip-container px-3 py-2 glass glass-hover rounded-lg text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-all">
             <i class="fas fa-file-code text-orange-400"></i> 下载 Clash
-            <span class="tooltip-text">导出为 Clash YAML</span>
           </button>
           <button onclick="downloadResults('base64')" class="tooltip-container px-3 py-2 glass glass-hover rounded-lg text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-all">
             <i class="fas fa-barcode text-purple-400"></i> 下载 Base64
-            <span class="tooltip-text">导出为 Base64 订阅</span>
           </button>
         </div>
       </div>
-      <textarea id="output" readonly
-        class="textarea-code w-full h-72 p-4 rounded-xl resize-none custom-scrollbar"></textarea>
+      <textarea id="output" readonly class="textarea-code w-full h-72 p-4 rounded-xl resize-none custom-scrollbar"></textarea>
     </div>
   </div>
-
-  <!-- Footer -->
-  <footer class="mt-8 text-center text-xs text-slate-600 pb-4">
-    <p>NodePro Converter &mdash; 所有数据均在本地浏览器处理，不上传任何信息</p>
-  </footer>
 </div>
 
-<!-- Toast -->
 <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-6 py-3 glass rounded-full text-sm font-medium shadow-2xl opacity-0 transition-all duration-300 pointer-events-none z-50 flex items-center gap-2">
   <i id="toastIcon" class="fas fa-check-circle text-emerald-400"></i>
   <span id="toastText">操作成功</span>
 </div>
 
 <script>
+// ============== Base64 编码解码修复核心 (处理中文和补齐) ==============
+function safeBtoa(str) {
+  try { return btoa(unescape(encodeURIComponent(str))); } 
+  catch(e) { return btoa(str); }
+}
+
+function safeAtob(str) {
+  let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  try { return decodeURIComponent(escape(atob(b64))); } 
+  catch(e) { return atob(b64); }
+}
+
 // ============== Particle Background ==============
 (function initParticles() {
   const canvas = document.getElementById('particleCanvas');
@@ -430,7 +372,6 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
   function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     particles.forEach(p => { p.update(); p.draw(); });
-    // Draw lines between close particles
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
         const dx = particles[i].x - particles[j].x;
@@ -451,7 +392,7 @@ body { font-family: 'Inter', sans-serif; background: #080520; color: #e2e8f0; ov
   animate();
 })();
 
-// ============== Tab Switching ==============
+// ============== Tab & Toggle ==============
 function switchTab(tabName) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -459,14 +400,8 @@ function switchTab(tabName) {
   document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
 }
 
-// ============== Toggle Switch ==============
-function toggleSwitch(id) {
-  document.getElementById(id).classList.toggle('active');
-}
-
-function isToggleOn(id) {
-  return document.getElementById(id).classList.contains('active');
-}
+function toggleSwitch(id) { document.getElementById(id).classList.toggle('active'); }
+function isToggleOn(id) { return document.getElementById(id).classList.contains('active'); }
 
 // ============== Node Analysis ==============
 function analyzeNodes() {
@@ -494,12 +429,11 @@ function analyzeNodes() {
   });
   document.getElementById('nodeStats').innerHTML = html;
 
-  // Show preview
   if (lines.length > 0 && lines.length <= 50) {
     const previewPanel = document.getElementById('previewPanel');
     previewPanel.classList.remove('hidden');
     let previewHtml = '';
-    lines.forEach((l, i) => {
+    lines.forEach((l) => {
       const info = parseNodeBasic(l.trim());
       previewHtml += `<div class="node-row flex items-center gap-2 px-2 py-1.5 rounded-lg">
         <span class="protocol-tag protocol-${info.protocol}">${info.protocol.toUpperCase()}</span>
@@ -516,15 +450,16 @@ function analyzeNodes() {
 function parseNodeBasic(raw) {
   try {
     if (raw.startsWith('vmess://')) {
-      const config = JSON.parse(atob(raw.replace('vmess://', '')));
+      const config = JSON.parse(safeAtob(raw.replace('vmess://', '')));
       return { protocol: 'vmess', name: config.ps || 'VMess', address: config.add || '' };
     } else if (raw.startsWith('vless://') || raw.startsWith('trojan://')) {
       const proto = raw.split('://')[0];
       const rest = raw.split('://')[1];
       const atParts = rest.split('@');
-      const serverPart = atParts[1] ? atParts[1].split('?')[0].split(':')[0] : '';
-      const frag = rest.split('#');
-      const name = frag[1] ? decodeURIComponent(frag[1]) : proto;
+      const hashParts = (atParts[1] || '').split('#');
+      const serverAndQuery = hashParts[0];
+      const serverPart = serverAndQuery.split('?')[0].split(':')[0];
+      const name = hashParts[1] ? decodeURIComponent(hashParts[1]) : proto;
       return { protocol: proto, name, address: serverPart };
     } else if (raw.startsWith('ss://')) {
       return { protocol: 'ss', name: 'Shadowsocks', address: '' };
@@ -535,28 +470,14 @@ function parseNodeBasic(raw) {
   return { protocol: 'unknown', name: 'Unknown', address: '' };
 }
 
-// ============== IP List Counter ==============
+// ============== IP List Counter & CF IPs ==============
 document.getElementById('ipList').addEventListener('input', function() {
   const lines = this.value.split('\n').filter(l => l.trim()).length;
   document.getElementById('ipCount').textContent = `${lines} 个优选地址`;
 });
 
-// ============== Cloudflare Recommended IPs ==============
 function loadCFIps() {
-  const cfIPs = `104.16.0.1
-104.16.0.2
-104.16.0.3
-104.17.0.1
-104.18.0.1
-104.19.0.1
-172.67.0.1
-172.67.0.2
-1.1.1.1
-1.0.0.1
-cdn.cloudflare.com
-icook.hk
-cloudflare.com
-cfip.xinyu.me`;
+  const cfIPs = `104.16.0.1\n104.16.0.2\n104.16.0.3\n104.17.0.1\n104.18.0.1\n104.19.0.1\n172.67.0.1\n172.67.0.2\n1.1.1.1\n1.0.0.1\ncdn.cloudflare.com\nicook.hk\ncloudflare.com`;
   document.getElementById('ipList').value = cfIPs;
   document.getElementById('ipCount').textContent = `${cfIPs.split('\n').length} 个优选地址`;
   showToast('已加载 Cloudflare 推荐IP列表', 'info');
@@ -574,7 +495,6 @@ async function fetchSubscription() {
   status.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i>正在获取订阅内容...';
 
   try {
-    // Try direct fetch first, then CORS proxies
     let content = '';
     const proxies = [
       url,
@@ -585,37 +505,26 @@ async function fetchSubscription() {
     for (const proxyUrl of proxies) {
       try {
         const resp = await fetch(proxyUrl, { signal: AbortSignal.timeout(10000) });
-        if (resp.ok) {
-          content = await resp.text();
-          if (content) break;
-        }
+        if (resp.ok) { content = await resp.text(); if (content) break; }
       } catch (e) { continue; }
     }
 
     if (!content) throw new Error('无法获取订阅内容');
 
-    // Try base64 decode
     let decoded = content;
-    try { decoded = atob(content.trim()); } catch (e) { /* not base64, use raw */ }
+    try { decoded = safeAtob(content.trim()); } catch (e) { /* use raw */ }
 
     const nodes = decoded.split('\n').filter(l => l.trim().match(/^(vmess|vless|trojan|ss|ssr):\/\//));
     if (nodes.length === 0) {
-      // Maybe the raw content itself has nodes
       const rawNodes = content.split('\n').filter(l => l.trim().match(/^(vmess|vless|trojan|ss|ssr):\/\//));
-      if (rawNodes.length > 0) {
-        document.getElementById('rawNodes').value = rawNodes.join('\n');
-      } else {
-        document.getElementById('rawNodes').value = content;
-      }
+      document.getElementById('rawNodes').value = rawNodes.length > 0 ? rawNodes.join('\n') : content;
     } else {
       document.getElementById('rawNodes').value = nodes.join('\n');
     }
 
     analyzeNodes();
     switchTab('manual');
-    status.innerHTML = `<i class="fas fa-check-circle text-emerald-400 mr-1"></i>成功获取 ${nodes.length || '内容'}`;
-    document.getElementById('subPreview').classList.remove('hidden');
-    document.getElementById('subPreview').textContent = `获取到 ${document.getElementById('rawNodes').value.split('\n').filter(l=>l.trim()).length} 条节点`;
+    status.innerHTML = `<i class="fas fa-check-circle text-emerald-400 mr-1"></i>成功获取内容`;
     showToast('订阅拉取成功', 'success');
   } catch (e) {
     status.innerHTML = `<i class="fas fa-exclamation-triangle text-red-400 mr-1"></i>拉取失败: ${e.message}`;
@@ -629,25 +538,17 @@ async function fetchSubscription() {
 // ============== File Drag & Drop ==============
 function handleDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
 function handleDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
-function handleDrop(e) {
-  e.preventDefault();
-  e.currentTarget.classList.remove('drag-over');
-  const file = e.dataTransfer.files[0];
-  if (file) processFile(file);
-}
+function handleDrop(e) { e.preventDefault(); e.currentTarget.classList.remove('drag-over'); const file = e.dataTransfer.files[0]; if (file) processFile(file); }
 function handleFileSelect(e) { if (e.target.files[0]) processFile(e.target.files[0]); }
 
 function processFile(file) {
   const reader = new FileReader();
   reader.onload = function(e) {
     let content = e.target.result;
-    // Try base64 decode for subscription files
-    try { content = atob(content.trim()); } catch (err) { /* use raw */ }
-
+    try { content = safeAtob(content.trim()); } catch (err) { /* use raw */ }
     const nodes = content.split('\n').filter(l => l.trim().match(/^(vmess|vless|trojan|ss|ssr):\/\//));
     document.getElementById('rawNodes').value = nodes.length > 0 ? nodes.join('\n') : content;
     analyzeNodes();
-
     document.getElementById('fileInfo').classList.remove('hidden');
     document.getElementById('fileName').textContent = file.name;
     document.getElementById('fileNodeCount').textContent = `${nodes.length} 个节点`;
@@ -667,10 +568,7 @@ function convert() {
   const doDedup = isToggleOn('toggleDedup');
   const doSort = isToggleOn('toggleSort');
 
-  if (!rawInput || !ipInput) {
-    showToast('请填写原始节点和优选IP列表', 'warn');
-    return;
-  }
+  if (!rawInput || !ipInput) { showToast('请填写原始节点和优选IP列表', 'warn'); return; }
 
   const rawNodes = rawInput.split('\n').filter(l => l.trim());
   const ips = ipInput.split('\n').filter(l => l.trim());
@@ -685,13 +583,10 @@ function convert() {
         results.push(converted);
         const proto = converted.split('://')[0];
         protocolCounts[proto] = (protocolCounts[proto] || 0) + 1;
-      } else {
-        errors++;
-      }
+      } else { errors++; }
     });
   });
 
-  // Dedup
   if (doDedup) {
     const before = results.length;
     results = [...new Set(results)];
@@ -699,18 +594,13 @@ function convert() {
     if (removed > 0) showToast(`已去除 ${removed} 个重复节点`, 'info');
   }
 
-  // Sort by IP
   if (doSort) {
-    results.sort((a, b) => {
-      const ipA = extractIP(a), ipB = extractIP(b);
-      return ipA.localeCompare(ipB);
-    });
+    results.sort((a, b) => extractIP(a).localeCompare(extractIP(b)));
   }
 
   const output = document.getElementById('output');
   output.value = results.join('\n');
 
-  // Update UI
   document.getElementById('resultArea').classList.remove('hidden');
   document.getElementById('resultArea').classList.add('animate-in');
   document.getElementById('countNumber').textContent = results.length;
@@ -718,27 +608,19 @@ function convert() {
   document.getElementById('statusBadge').innerText = 'COMPLETE';
   document.getElementById('statusBadge').className = 'px-2.5 py-1 bg-emerald-500/20 text-emerald-300 text-[10px] font-bold rounded-full tracking-wider pulse-glow';
 
-  // Stats detail
   let statsHtml = `<div class="flex items-center gap-1"><i class="fas fa-server text-cyan-400 mr-1"></i>${rawNodes.length} 原始节点 x ${ips.length} 优选IP</div>`;
-  Object.entries(protocolCounts).forEach(([k, v]) => {
-    statsHtml += `<div><span class="protocol-tag protocol-${k} mr-1">${k.toUpperCase()}</span>${v} 条</div>`;
-  });
+  Object.entries(protocolCounts).forEach(([k, v]) => { statsHtml += `<div><span class="protocol-tag protocol-${k} mr-1">${k.toUpperCase()}</span>${v} 条</div>`; });
   if (errors > 0) statsHtml += `<div class="text-red-400"><i class="fas fa-exclamation-triangle mr-1"></i>${errors} 条解析失败</div>`;
   document.getElementById('statsDetail').innerHTML = statsHtml;
 
-  // Save history
   saveHistory(rawNodes.length, ips.length, results.length);
-
   window.scrollTo({ top: document.getElementById('resultArea').offsetTop - 20, behavior: 'smooth' });
   showToast(`转换完成: ${results.length} 个节点`, 'success');
 }
 
 function extractIP(nodeStr) {
   try {
-    if (nodeStr.startsWith('vmess://')) {
-      const c = JSON.parse(atob(nodeStr.replace('vmess://', '')));
-      return c.add || '';
-    }
+    if (nodeStr.startsWith('vmess://')) { return JSON.parse(safeAtob(nodeStr.replace('vmess://', ''))).add || ''; }
     const rest = nodeStr.split('://')[1];
     const atPart = rest.split('@')[1];
     return atPart ? atPart.split(/[?:]/)[0] : '';
@@ -747,9 +629,7 @@ function extractIP(nodeStr) {
 
 function convertAndExport(format) {
   convert();
-  if (format === 'clash') {
-    setTimeout(() => downloadResults('clash'), 300);
-  }
+  if (format === 'clash') setTimeout(() => downloadResults('clash'), 300);
 }
 
 // ============== Node Processing ==============
@@ -757,7 +637,7 @@ function processNode(raw, newIp, template, index, portOverride, setSNI, setHost)
   try {
     if (raw.startsWith('vmess://')) {
       const b64 = raw.replace('vmess://', '');
-      const config = JSON.parse(atob(b64));
+      const config = JSON.parse(safeAtob(b64));
       const originalName = config.ps || 'VMess';
       const originalAdd = config.add || '';
 
@@ -768,42 +648,36 @@ function processNode(raw, newIp, template, index, portOverride, setSNI, setHost)
       if (portOverride) config.port = parseInt(portOverride);
 
       config.ps = template
-        .replace('{name}', originalName)
-        .replace('{ip}', newIp)
-        .replace('{index}', index)
-        .replace('{port}', config.port)
-        .replace('{protocol}', 'VMess');
+        .replace('{name}', originalName).replace('{ip}', newIp).replace('{index}', index)
+        .replace('{port}', config.port).replace('{protocol}', 'VMess');
 
-      return 'vmess://' + btoa(JSON.stringify(config));
+      return 'vmess://' + safeBtoa(JSON.stringify(config));
     }
     else if (raw.startsWith('vless://') || raw.startsWith('trojan://')) {
       const protocol = raw.split('://')[0];
       const parts = raw.split('://')[1].split('@');
       const uuid = parts[0];
-      const serverParts = parts[1].split('?');
+      
+      const hashSplit = parts[1].split('#');
+      const serverAndQuery = hashSplit[0];
+      const originalName = hashSplit[1] ? decodeURIComponent(hashSplit[1]) : protocol;
+
+      const serverParts = serverAndQuery.split('?');
       const addressPort = serverParts[0].split(':');
       const originalAddress = addressPort[0];
       const port = portOverride || addressPort[1] || (protocol === 'trojan' ? '443' : '80');
 
-      const queryAndFrag = serverParts[1] ? serverParts[1].split('#') : ['', 'Node'];
-      const queryStr = queryAndFrag[0] || '';
-      const originalName = queryAndFrag[1] ? decodeURIComponent(queryAndFrag[1]) : protocol;
-
-      const params = new URLSearchParams(queryStr);
+      const params = new URLSearchParams(serverParts[1] || '');
       if (setSNI && !params.has('sni')) params.set('sni', originalAddress);
       if (setHost && !params.has('host')) params.set('host', originalAddress);
 
       const newName = template
-        .replace('{name}', originalName)
-        .replace('{ip}', newIp)
-        .replace('{index}', index)
-        .replace('{port}', port)
-        .replace('{protocol}', protocol.toUpperCase());
+        .replace('{name}', originalName).replace('{ip}', newIp).replace('{index}', index)
+        .replace('{port}', port).replace('{protocol}', protocol.toUpperCase());
 
       return `${protocol}://${uuid}@${newIp}:${port}?${params.toString()}#${encodeURIComponent(newName)}`;
     }
     else if (raw.startsWith('ss://')) {
-      // ss://base64@address:port#name or ss://method:password@address:port#name
       const b64Part = raw.replace('ss://', '');
       const hashParts = b64Part.split('#');
       const mainPart = hashParts[0];
@@ -815,9 +689,8 @@ function processNode(raw, newIp, template, index, portOverride, setSNI, setHost)
         cred = mainPart.substring(0, atIndex);
         serverPart = mainPart.substring(atIndex + 1);
       } else {
-        // Fully base64 encoded
         try {
-          const decoded = atob(mainPart);
+          const decoded = safeAtob(mainPart);
           const atIdx = decoded.lastIndexOf('@');
           cred = decoded.substring(0, atIdx);
           serverPart = decoded.substring(atIdx + 1);
@@ -825,44 +698,33 @@ function processNode(raw, newIp, template, index, portOverride, setSNI, setHost)
       }
 
       const addrPort = serverPart.split(':');
-      const origAddr = addrPort[0];
       const port = portOverride || addrPort[1] || '443';
 
       const newName = template
-        .replace('{name}', originalName)
-        .replace('{ip}', newIp)
-        .replace('{index}', index)
-        .replace('{port}', port)
-        .replace('{protocol}', 'SS');
+        .replace('{name}', originalName).replace('{ip}', newIp).replace('{index}', index)
+        .replace('{port}', port).replace('{protocol}', 'SS');
 
       return `ss://${cred}@${newIp}:${port}#${encodeURIComponent(newName)}`;
     }
     else if (raw.startsWith('ssr://')) {
-      // ssr://base64 - basic support
       const b64 = raw.replace('ssr://', '');
       let decoded;
-      try { decoded = atob(b64); } catch (e) { return null; }
+      try { decoded = safeAtob(b64); } catch (e) { return null; }
 
-      // SSR format: server:port:protocol:method:obfs:base64pass/?obfsparam=&protoparam=&remarks=&group=
       const mainAndParams = decoded.split('/?');
       const mainParts = mainAndParams[0].split(':');
       if (mainParts.length < 6) return null;
 
-      const origAddr = mainParts[0];
       const port = portOverride || mainParts[1];
-
-      // Replace address and port
       mainParts[0] = newIp;
       mainParts[1] = port;
 
       let newMain = mainParts.join(':');
       let newDecoded = mainAndParams.length > 1 ? newMain + '/?' + mainAndParams[1] : newMain;
 
-      return 'ssr://' + btoa(newDecoded);
+      return 'ssr://' + safeBtoa(newDecoded);
     }
-  } catch (e) {
-    console.error('解析失败:', raw, e);
-  }
+  } catch (e) { console.error('解析失败:', raw, e); }
   return null;
 }
 
@@ -870,13 +732,8 @@ function processNode(raw, newIp, template, index, portOverride, setSNI, setHost)
 function copyResults() {
   const output = document.getElementById('output');
   if (!output.value) { showToast('没有可复制的内容', 'warn'); return; }
-  navigator.clipboard.writeText(output.value).then(() => {
-    showToast('已复制全部节点链接', 'success');
-  }).catch(() => {
-    output.select();
-    document.execCommand('copy');
-    showToast('已复制全部节点链接', 'success');
-  });
+  navigator.clipboard.writeText(output.value).then(() => showToast('已复制全部节点链接', 'success'))
+    .catch(() => { output.select(); document.execCommand('copy'); showToast('已复制全部节点链接', 'success'); });
 }
 
 function downloadResults(format) {
@@ -891,7 +748,7 @@ function downloadResults(format) {
     fileName = `NodePro_Clash_${timestamp}.yaml`;
     mimeType = 'text/yaml';
   } else if (format === 'base64') {
-    fileContent = btoa(unescape(encodeURIComponent(content)));
+    fileContent = safeBtoa(content);
     fileName = `NodePro_Sub_${timestamp}.txt`;
     mimeType = 'text/plain';
   } else {
@@ -918,27 +775,13 @@ function generateClashYAML(nodeLinks) {
   nodes.forEach(link => {
     try {
       if (link.startsWith('vmess://')) {
-        const c = JSON.parse(atob(link.replace('vmess://', '')));
+        const c = JSON.parse(safeAtob(link.replace('vmess://', '')));
         const proxy = {
-          name: c.ps,
-          type: 'vmess',
-          server: c.add,
-          port: c.port,
-          uuid: c.id,
-          alterId: c.aid || 0,
-          cipher: c.scy || 'auto',
-          udp: true,
-          network: c.net || 'tcp',
-          'tls': !!c.tls,
-          'skip-cert-verify': true
+          name: c.ps, type: 'vmess', server: c.add, port: c.port, uuid: c.id, alterId: c.aid || 0,
+          cipher: c.scy || 'auto', udp: true, network: c.net || 'tcp', tls: !!c.tls, 'skip-cert-verify': true
         };
-        if (c.net === 'ws') {
-          proxy['ws-opts'] = { path: c.path || '/', headers: {} };
-          if (c.host) proxy['ws-opts'].headers.Host = c.host;
-        }
-        if (c.net === 'grpc' && c.path) {
-          proxy['grpc-opts'] = { 'grpc-service-name': c.path };
-        }
+        if (c.net === 'ws') { proxy['ws-opts'] = { path: c.path || '/', headers: {} }; if (c.host) proxy['ws-opts'].headers.Host = c.host; }
+        if (c.net === 'grpc' && c.path) { proxy['grpc-opts'] = { 'grpc-service-name': c.path }; }
         if (c.sni) proxy.servername = c.sni;
         proxies.push(proxy);
         proxyNames.push(c.ps);
@@ -947,10 +790,13 @@ function generateClashYAML(nodeLinks) {
         const rest = link.replace('vless://', '');
         const [uuidServer, rest2] = [rest.split('@')[0], rest.substring(rest.indexOf('@') + 1)];
         const uuid = uuidServer;
-        const serverPort = rest2.split('?')[0].split(':');
-        const queryAndFrag = rest2.split('?')[1] ? rest2.split('?')[1].split('#') : ['', 'VLESS'];
-        const params = new URLSearchParams(queryAndFrag[0]);
-        const name = queryAndFrag[1] ? decodeURIComponent(queryAndFrag[1]) : 'VLESS';
+        
+        const hashSplit = rest2.split('#');
+        const name = hashSplit[1] ? decodeURIComponent(hashSplit[1]) : 'VLESS';
+        const serverAndQuery = hashSplit[0];
+        const serverParts = serverAndQuery.split('?');
+        const serverPort = serverParts[0].split(':');
+        const params = new URLSearchParams(serverParts[1] || '');
 
         const proxy = {
           name, type: 'vless', server: serverPort[0], port: parseInt(serverPort[1]),
@@ -967,7 +813,6 @@ function generateClashYAML(nodeLinks) {
         if (proxy.network === 'grpc' && params.get('serviceName')) {
           proxy['grpc-opts'] = { 'grpc-service-name': params.get('serviceName') };
         }
-        // Reality
         if (params.get('pbk')) {
           proxy['reality-opts'] = { 'public-key': params.get('pbk'), 'short-id': params.get('sid') || '' };
         }
@@ -977,10 +822,13 @@ function generateClashYAML(nodeLinks) {
       else if (link.startsWith('trojan://')) {
         const rest = link.replace('trojan://', '');
         const [password, rest2] = [rest.split('@')[0], rest.substring(rest.indexOf('@') + 1)];
-        const serverPort = rest2.split('?')[0].split(':');
-        const queryAndFrag = rest2.split('?')[1] ? rest2.split('?')[1].split('#') : ['', 'Trojan'];
-        const params = new URLSearchParams(queryAndFrag[0]);
-        const name = queryAndFrag[1] ? decodeURIComponent(queryAndFrag[1]) : 'Trojan';
+        
+        const hashSplit = rest2.split('#');
+        const name = hashSplit[1] ? decodeURIComponent(hashSplit[1]) : 'Trojan';
+        const serverAndQuery = hashSplit[0];
+        const serverParts = serverAndQuery.split('?');
+        const serverPort = serverParts[0].split(':');
+        const params = new URLSearchParams(serverParts[1] || '');
 
         const proxy = {
           name, type: 'trojan', server: serverPort[0], port: parseInt(serverPort[1]),
@@ -1006,21 +854,18 @@ function generateClashYAML(nodeLinks) {
           const cred = hashParts[0].substring(0, atIdx);
           const serverPart = hashParts[0].substring(atIdx + 1);
           try {
-            const decoded = atob(cred);
+            const decoded = safeAtob(cred);
             [method, password] = decoded.split(':');
-          } catch (e) {
-            [method, password] = cred.split(':');
-          }
+          } catch (e) { [method, password] = cred.split(':'); }
           [server, port] = serverPart.split(':');
         } else {
           try {
-            const decoded = atob(hashParts[0]);
+            const decoded = safeAtob(hashParts[0]);
             const atIdx = decoded.lastIndexOf('@');
             [method, password] = decoded.substring(0, atIdx).split(':');
             [server, port] = decoded.substring(atIdx + 1).split(':');
           } catch (e) { return; }
         }
-
         proxies.push({ name, type: 'ss', server, port: parseInt(port), cipher: method, password, udp: true });
         proxyNames.push(name);
       }
@@ -1028,52 +873,33 @@ function generateClashYAML(nodeLinks) {
   });
 
   let yaml = 'proxies:\n';
-  proxies.forEach(p => {
-    yaml += '  - ' + JSON.stringify(p, null, 2).replace(/\n/g, '\n    ').replace(/  }$/, '}') + '\n';
-  });
+  proxies.forEach(p => { yaml += '  - ' + JSON.stringify(p, null, 2).replace(/\n/g, '\n    ').replace(/  }$/, '}') + '\n'; });
   yaml += '\nproxy-groups:\n  - name: "NodePro"\n    type: select\n    proxies:\n';
   proxyNames.forEach(n => { yaml += `      - "${n}"\n`; });
-
   return yaml;
 }
 
-// ============== Clear ==============
+// ============== Clear & History ==============
 function clearInput(id) {
   document.getElementById(id).value = '';
-  if (id === 'rawNodes') {
-    document.getElementById('nodeStats').innerHTML = '';
-    document.getElementById('previewPanel').classList.add('hidden');
-  }
+  if (id === 'rawNodes') { document.getElementById('nodeStats').innerHTML = ''; document.getElementById('previewPanel').classList.add('hidden'); }
   if (id === 'ipList') document.getElementById('ipCount').textContent = '0 个优选地址';
 }
 
 function clearAll() {
-  document.getElementById('rawNodes').value = '';
-  document.getElementById('ipList').value = '';
-  document.getElementById('output').value = '';
-  document.getElementById('nameTemplate').value = '{name} | {ip}';
-  document.getElementById('portOverride').value = '';
-  document.getElementById('resultArea').classList.add('hidden');
-  document.getElementById('nodeStats').innerHTML = '';
-  document.getElementById('previewPanel').classList.add('hidden');
-  document.getElementById('ipCount').textContent = '0 个优选地址';
-  document.getElementById('countNumber').textContent = '0';
-  document.getElementById('statsDetail').innerHTML = '';
-  document.getElementById('statusBadge').innerText = 'STANDBY';
+  document.getElementById('rawNodes').value = ''; document.getElementById('ipList').value = '';
+  document.getElementById('output').value = ''; document.getElementById('nameTemplate').value = '{name} | {ip}';
+  document.getElementById('portOverride').value = ''; document.getElementById('resultArea').classList.add('hidden');
+  document.getElementById('nodeStats').innerHTML = ''; document.getElementById('previewPanel').classList.add('hidden');
+  document.getElementById('ipCount').textContent = '0 个优选地址'; document.getElementById('countNumber').textContent = '0';
+  document.getElementById('statsDetail').innerHTML = ''; document.getElementById('statusBadge').innerText = 'STANDBY';
   document.getElementById('statusBadge').className = 'px-2.5 py-1 bg-indigo-500/20 text-indigo-300 text-[10px] font-bold rounded-full tracking-wider';
   showToast('已清空全部内容', 'info');
 }
 
-// ============== History ==============
 function saveHistory(nodeCount, ipCount, resultCount) {
   const history = JSON.parse(localStorage.getItem('nodepro_history') || '[]');
-  history.unshift({
-    time: new Date().toLocaleString('zh-CN'),
-    nodes: nodeCount,
-    ips: ipCount,
-    results: resultCount,
-    id: Date.now()
-  });
+  history.unshift({ time: new Date().toLocaleString('zh-CN'), nodes: nodeCount, ips: ipCount, results: resultCount, id: Date.now() });
   if (history.length > 20) history.pop();
   localStorage.setItem('nodepro_history', JSON.stringify(history));
   renderHistory();
@@ -1082,52 +908,29 @@ function saveHistory(nodeCount, ipCount, resultCount) {
 function renderHistory() {
   const history = JSON.parse(localStorage.getItem('nodepro_history') || '[]');
   const container = document.getElementById('historyList');
-  if (history.length === 0) {
-    container.innerHTML = '<p class="text-xs text-slate-600 text-center py-3">暂无历史记录</p>';
-    return;
-  }
+  if (history.length === 0) { container.innerHTML = '<p class="text-xs text-slate-600 text-center py-3">暂无历史记录</p>'; return; }
   container.innerHTML = history.map(h => `
     <div class="history-item p-2 rounded-lg glass-light text-xs">
-      <div class="flex justify-between items-center">
-        <span class="text-cyan-400 font-mono">${h.results} 节点</span>
-        <span class="text-slate-600">${h.time}</span>
-      </div>
+      <div class="flex justify-between items-center"><span class="text-cyan-400 font-mono">${h.results} 节点</span><span class="text-slate-600">${h.time}</span></div>
       <div class="text-slate-600 mt-0.5">${h.nodes} 原始 x ${h.ips} IP</div>
     </div>
   `).join('');
 }
 
-function clearHistory() {
-  localStorage.removeItem('nodepro_history');
-  renderHistory();
-  showToast('历史记录已清空', 'info');
-}
+function clearHistory() { localStorage.removeItem('nodepro_history'); renderHistory(); showToast('历史记录已清空', 'info'); }
 
 // ============== Toast ==============
 function showToast(msg, type = 'success') {
   const toast = document.getElementById('toast');
   const icon = document.getElementById('toastIcon');
-  const text = document.getElementById('toastText');
-  text.textContent = msg;
-
-  const icons = {
-    success: 'fa-check-circle text-emerald-400',
-    error: 'fa-times-circle text-red-400',
-    warn: 'fa-exclamation-triangle text-yellow-400',
-    info: 'fa-info-circle text-cyan-400'
-  };
+  document.getElementById('toastText').textContent = msg;
+  const icons = { success: 'fa-check-circle text-emerald-400', error: 'fa-times-circle text-red-400', warn: 'fa-exclamation-triangle text-yellow-400', info: 'fa-info-circle text-cyan-400' };
   icon.className = 'fas ' + (icons[type] || icons.success);
-
-  toast.classList.remove('opacity-0');
-  toast.classList.add('opacity-100');
+  toast.classList.remove('opacity-0'); toast.classList.add('opacity-100');
   clearTimeout(toast._timer);
-  toast._timer = setTimeout(() => {
-    toast.classList.remove('opacity-100');
-    toast.classList.add('opacity-0');
-  }, 2500);
+  toast._timer = setTimeout(() => { toast.classList.remove('opacity-100'); toast.classList.add('opacity-0'); }, 2500);
 }
 
-// ============== Init ==============
 renderHistory();
 </script>
 </body>
